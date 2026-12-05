@@ -48,6 +48,18 @@ export const SMS_TASK_ENQUEUE_TASK_CRON = '0 0 * * * *'
 /** 下一小时会再次扫描，失败只重试 1 次。 */
 export const SMS_TASK_ENQUEUE_TASK_MAX_ATTEMPTS = 2
 
+/** 短信报价状态刷新的稳定标识。 */
+export const SMS_QUOTE_ACTIVATE_TASK_ID = '2149446185344106500'
+
+/** 短信报价状态刷新处理器标识。 */
+export const SMS_QUOTE_ACTIVATE_TASK_HANDLER = 'datetask-activate-sms-quote'
+
+/** 每分钟第 0 秒执行一次。 */
+export const SMS_QUOTE_ACTIVATE_TASK_CRON = '0 * * * * *'
+
+/** 下一分钟会再次刷新，失败只重试 1 次。 */
+export const SMS_QUOTE_ACTIVATE_TASK_MAX_ATTEMPTS = 2
+
 /** 单次执行默认最大尝试次数（含首次）。 */
 export const TASK_DEFAULT_MAX_ATTEMPTS = 8
 
@@ -107,6 +119,18 @@ export const TASK_CRON_DEFINITIONS: ReadonlyArray<
         status: Schema.TbTaskCronStatus.ENABLE,
         body: {},
         maxAttempts: SMS_TASK_ENQUEUE_TASK_MAX_ATTEMPTS,
+        logRetention: TASK_DEFAULT_LOG_RETENTION
+    },
+    {
+        taskId: SMS_QUOTE_ACTIVATE_TASK_ID,
+        taskName: '短信报价状态刷新定时任务',
+        module: Schema.TbTaskCronModule.TASK_FINANCE,
+        handler: SMS_QUOTE_ACTIVATE_TASK_HANDLER,
+        comment: '每分钟触发 SMS 服务，把到点的待生效报价改为已生效、到点的报价改为已失效，并刷新发送侧报价缓存',
+        cron: SMS_QUOTE_ACTIVATE_TASK_CRON,
+        status: Schema.TbTaskCronStatus.ENABLE,
+        body: {},
+        maxAttempts: SMS_QUOTE_ACTIVATE_TASK_MAX_ATTEMPTS,
         logRetention: TASK_DEFAULT_LOG_RETENTION
     }
 ]

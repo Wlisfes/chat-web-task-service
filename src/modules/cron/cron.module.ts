@@ -8,6 +8,7 @@ import { CronSchedulerService } from '@/modules/cron/cron-scheduler.service'
 import { CronService } from '@/modules/cron/cron.service'
 import { CurrencyExchangeTaskHandler } from '@/modules/cron/handlers/currency-exchange.handler'
 import { ExecutionLogPurgeTaskHandler } from '@/modules/cron/handlers/execution-log-purge.handler'
+import { SmsQuoteActivateTaskHandler } from '@/modules/cron/handlers/sms-quote-activate.handler'
 import { SmsTaskEnqueueTaskHandler } from '@/modules/cron/handlers/sms-task-enqueue.handler'
 import { CrmWalletSyncTaskHandler } from '@/modules/cron/handlers/crm-wallet-sync.handler'
 import { SrmWalletSyncTaskHandler } from '@/modules/cron/handlers/srm-wallet-sync.handler'
@@ -27,10 +28,17 @@ import { TASK_HANDLERS, TaskHandler } from '@/modules/cron/handlers/task-handler
         SrmWalletSyncTaskHandler,
         CrmWalletSyncTaskHandler,
         SmsTaskEnqueueTaskHandler,
+        SmsQuoteActivateTaskHandler,
         ExecutionLogPurgeTaskHandler,
         {
             provide: TASK_HANDLERS,
-            inject: [CurrencyExchangeTaskHandler, SrmWalletSyncTaskHandler, CrmWalletSyncTaskHandler, SmsTaskEnqueueTaskHandler],
+            inject: [
+                CurrencyExchangeTaskHandler,
+                SrmWalletSyncTaskHandler,
+                CrmWalletSyncTaskHandler,
+                SmsTaskEnqueueTaskHandler,
+                SmsQuoteActivateTaskHandler
+            ],
             useFactory: (...handlers: TaskHandler[]) => handlers
         }
     ],
