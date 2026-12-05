@@ -21,7 +21,7 @@ export class SmsQuoteActivateTaskHandler implements TaskHandler {
         this.logger.log('调用 SMS 刷新报价状态：POST /feign/sms/quote/activate', SmsQuoteActivateTaskHandler.name)
         const startedAt = Date.now()
         const response = await this.smsFeignClient.httpBaseSmsQuoteActivate(authorization, {})
-        const summary = `生效 ${response.activated} 条，失效 ${response.expired} 条，缓存 ${response.cached} 条`
+        const summary = `生效 ${response.activated} 条，失效 ${response.expired} 条，缓存变更 ${response.cached} 条`
         this.logger.log(`SMS 报价状态刷新返回（耗时 ${Date.now() - startedAt}ms）：${summary}`, SmsQuoteActivateTaskHandler.name)
         return { summary, activated: response.activated, expired: response.expired, cached: response.cached }
     }
